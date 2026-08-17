@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import Modal from "react-modal";
+import CustomModal from "./Modal";
 
 const initialForm = {
   title: "",
-  amount: "",
+  price: "",
   category: "",
   date: "",
 };
@@ -17,28 +17,22 @@ function ExpenseForm({
 }) {
   const [formData, setFormData] = useState(initialForm);
 
-  // --------------------------------
-  // LOAD EDIT DATA
-  // --------------------------------
-
+  // Load data when editing
   useEffect(() => {
     if (initialData) {
       setFormData({
+        id: initialData.id,
         title: initialData.title,
-        amount: initialData.amount,
+        price: initialData.price,
         category: initialData.category,
         date: initialData.date,
-        id: initialData.id,
       });
     } else {
       setFormData(initialForm);
     }
   }, [initialData, isOpen]);
 
-  // --------------------------------
-  // HANDLE INPUT
-  // --------------------------------
-
+  // Handle input changes
   const handleChange = (event) => {
     const { name, value } = event.target;
 
@@ -48,22 +42,17 @@ function ExpenseForm({
     }));
   };
 
-  // --------------------------------
-  // SUBMIT
-  // --------------------------------
-
+  // Submit expense
   const handleSubmit = (event) => {
     event.preventDefault();
-
-    // Required field validation
 
     if (!formData.title.trim()) {
       alert("Please enter expense title.");
       return;
     }
 
-    if (!formData.amount || Number(formData.amount) <= 0) {
-      alert("Please enter a valid amount.");
+    if (!formData.price || Number(formData.price) <= 0) {
+      alert("Please enter a valid price.");
       return;
     }
 
@@ -77,34 +66,35 @@ function ExpenseForm({
       return;
     }
 
-    const success = onSubmit(formData);
+    const expense = {
+      ...formData,
+      price: Number(formData.price),
+    };
 
-    if (success) {
+    const success = onSubmit(expense);
+
+    if (success !== false) {
       setFormData(initialForm);
       onClose();
     }
   };
 
-  // --------------------------------
-  // CANCEL
-  // --------------------------------
-
+  // Cancel
   const handleCancel = () => {
     setFormData(initialForm);
     onClose();
   };
 
   return (
-    <Modal
+    <CustomModal
       isOpen={isOpen}
-      onRequestClose={handleCancel}
+      onClose={handleCancel}
       className="modal expense-modal"
-      overlayClassName="modal-overlay"
     >
       <h2>{isEditing ? "Edit Expense" : "Add Expenses"}</h2>
 
       <form onSubmit={handleSubmit} className="expense-form">
-        {/* Title */}
+        {/* TITLE */}
 
         <input
           type="text"
@@ -114,18 +104,19 @@ function ExpenseForm({
           onChange={handleChange}
         />
 
-        {/* Amount */}
+        {/* PRICE */}
 
         <input
           type="number"
-          name="amount"
+          name="price"
           placeholder="Price"
-          value={formData.amount}
+          value={formData.price}
           onChange={handleChange}
-          min="0"
+          min="1"
+          step="1"
         />
 
-        {/* Category */}
+        {/* CATEGORY */}
 
         <select
           name="category"
@@ -141,7 +132,7 @@ function ExpenseForm({
           <option value="Travel">Travel</option>
         </select>
 
-        {/* Date */}
+        {/* DATE */}
 
         <input
           type="date"
@@ -150,17 +141,19 @@ function ExpenseForm({
           onChange={handleChange}
         />
 
-        {/* Buttons */}
+        {/* SUBMIT */}
 
         <button type="submit" className="modal-submit">
           {isEditing ? "Update Expense" : "Add Expense"}
         </button>
 
+        {/* CANCEL */}
+
         <button type="button" className="modal-cancel" onClick={handleCancel}>
           Cancel
         </button>
       </form>
-    </Modal>
+    </CustomModal>
   );
 }
 

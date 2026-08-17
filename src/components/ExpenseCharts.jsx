@@ -19,15 +19,15 @@ function ExpenseCharts({ expenses, onlyBarChart = false }) {
 
   const foodTotal = expenses
     .filter((expense) => expense.category === "Food")
-    .reduce((total, expense) => total + Number(expense.amount), 0);
+    .reduce((total, expense) => total + Number(expense.price), 0);
 
   const entertainmentTotal = expenses
     .filter((expense) => expense.category === "Entertainment")
-    .reduce((total, expense) => total + Number(expense.amount), 0);
+    .reduce((total, expense) => total + Number(expense.price), 0);
 
   const travelTotal = expenses
     .filter((expense) => expense.category === "Travel")
-    .reduce((total, expense) => total + Number(expense.amount), 0);
+    .reduce((total, expense) => total + Number(expense.price), 0);
 
   // --------------------------------
   // CHART DATA

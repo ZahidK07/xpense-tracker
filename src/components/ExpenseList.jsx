@@ -43,7 +43,7 @@ function ExpenseList({ expenses, onEdit, onDelete }) {
 
             {/* Amount */}
 
-            <div className="transaction-amount">₹{expense.amount}</div>
+            <div className="transaction-amount">₹{expense.price}</div>
 
             {/* Edit */}
 

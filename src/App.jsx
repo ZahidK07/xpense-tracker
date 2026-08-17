@@ -45,14 +45,14 @@ function App() {
   // ADD INCOME
   // --------------------------------
 
-  const handleAddIncome = (amount) => {
-    if (!amount || amount <= 0) {
-      alert("Please enter a valid income amount.");
+  const handleAddIncome = (price) => {
+    if (!price || price <= 0) {
+      alert("Please enter a valid income price.");
       return;
     }
 
     setWalletBalance((previousBalance) => {
-      return previousBalance + Number(amount);
+      return previousBalance + Number(price);
     });
 
     setShowIncomeModal(false);
@@ -63,10 +63,10 @@ function App() {
   // --------------------------------
 
   const handleAddExpense = (expenseData) => {
-    const amount = Number(expenseData.amount);
+    const price = Number(expenseData.price);
 
     // Check wallet balance
-    if (amount > walletBalance) {
+    if (price > walletBalance) {
       alert("Insufficient wallet balance!");
       return false;
     }
@@ -74,7 +74,7 @@ function App() {
     const newExpense = {
       id: Date.now(),
       title: expenseData.title,
-      amount: amount,
+      price: price,
       category: expenseData.category,
       date: expenseData.date,
     };
@@ -82,7 +82,7 @@ function App() {
     setExpenses((previousExpenses) => [...previousExpenses, newExpense]);
 
     setWalletBalance((previousBalance) => {
-      return previousBalance - amount;
+      return previousBalance - price;
     });
 
     return true;
@@ -101,14 +101,14 @@ function App() {
       return false;
     }
 
-    const oldAmount = Number(oldExpense.amount);
+    const oldprice = Number(oldExpense.price);
 
-    const newAmount = Number(updatedExpense.amount);
+    const newprice = Number(updatedExpense.price);
 
-    // Amount that will remain after returning old expense
-    const availableBalance = walletBalance + oldAmount;
+    // price that will remain after returning old expense
+    const availableBalance = walletBalance + oldprice;
 
-    if (newAmount > availableBalance) {
+    if (newprice > availableBalance) {
       alert("Insufficient wallet balance!");
       return false;
     }
@@ -119,7 +119,7 @@ function App() {
           ? {
               ...expense,
               title: updatedExpense.title,
-              amount: newAmount,
+              price: newprice,
               category: updatedExpense.category,
               date: updatedExpense.date,
             }
@@ -127,8 +127,8 @@ function App() {
       ),
     );
 
-    // Restore old amount and subtract new amount
-    setWalletBalance(availableBalance - newAmount);
+    // Restore old price and subtract new price
+    setWalletBalance(availableBalance - newprice);
 
     setEditingExpense(null);
 
@@ -158,9 +158,9 @@ function App() {
       previousExpenses.filter((expense) => expense.id !== id),
     );
 
-    // Return expense amount to wallet
+    // Return expense price to wallet
     setWalletBalance(
-      (previousBalance) => previousBalance + Number(expenseToDelete.amount),
+      (previousBalance) => previousBalance + Number(expenseToDelete.price),
     );
   };
 
@@ -177,7 +177,7 @@ function App() {
   // --------------------------------
 
   const totalExpenses = expenses.reduce(
-    (total, expense) => total + Number(expense.amount),
+    (total, expense) => total + Number(expense.price),
     0,
   );
 
