@@ -1,0 +1,650 @@
+/* =========================================
+   GLOBAL
+========================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #383838;
+  color: white;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+
+/* =========================================
+   APP
+========================================= */
+
+.app {
+  min-height: 100vh;
+  padding: 20px 22px 40px;
+}
+
+
+/* =========================================
+   HEADER
+========================================= */
+
+.header {
+  margin-bottom: 16px;
+}
+
+.header h1 {
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+
+/* =========================================
+   DASHBOARD
+========================================= */
+
+.dashboard {
+  background: #666666;
+  border-radius: 10px;
+  min-height: 365px;
+  padding: 50px;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 30px;
+  align-items: center;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.35);
+}
+
+
+/* =========================================
+   WALLET CARDS
+========================================= */
+
+.wallet-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+}
+
+.wallet-card {
+  min-height: 265px;
+  background: #a5a5a5;
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 5px rgba(0, 0, 0, 0.35);
+}
+
+.wallet-content {
+  text-align: center;
+}
+
+.wallet-content h2 {
+  font-size: 30px;
+  font-weight: 400;
+  margin-bottom: 22px;
+}
+
+.balance-value {
+  color: #82ff31;
+  font-weight: 700;
+  margin-left: 5px;
+}
+
+.expense-value {
+  color: #ffc340;
+  font-weight: 700;
+  margin-left: 5px;
+}
+
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.income-button,
+.expense-button {
+  border: none;
+  color: white;
+  font-size: 17px;
+  font-weight: 700;
+  border-radius: 15px;
+  padding: 14px 30px;
+  transition: 0.2s ease;
+}
+
+.income-button {
+  background: #8ce63e;
+}
+
+.expense-button {
+  background: #ff4141;
+}
+
+.income-button:hover {
+  background: #72d829;
+  transform: translateY(-1px);
+}
+
+.expense-button:hover {
+  background: #ed3030;
+  transform: translateY(-1px);
+}
+
+
+/* =========================================
+   CHART AREA
+========================================= */
+
+.chart-area {
+  height: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.pie-container {
+  width: 100%;
+  height: 220px;
+}
+
+.chart-legend {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+  font-family: Georgia, serif;
+  font-size: 15px;
+}
+
+.chart-legend div {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.legend-box {
+  display: inline-block;
+  width: 15px;
+  height: 12px;
+}
+
+.legend-box.food {
+  background: #a000ff;
+}
+
+.legend-box.entertainment {
+  background: #ff9800;
+}
+
+.legend-box.travel {
+  background: #ffe600;
+}
+
+
+/* =========================================
+   BOTTOM CONTENT
+========================================= */
+
+.content-section {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 34px;
+  margin-top: 35px;
+}
+
+.section-title {
+  font-size: 29px;
+  font-style: italic;
+  margin-bottom: 14px;
+}
+
+
+/* =========================================
+   TRANSACTION CARD
+========================================= */
+
+.expense-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.empty-transactions {
+  background: white;
+  color: #333;
+  min-height: 75px;
+  border-radius: 10px;
+  padding: 30px 25px;
+  font-family: Georgia, serif;
+}
+
+.transaction-card {
+  background: white;
+  color: #333;
+  min-height: 125px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  padding: 20px 25px;
+  gap: 20px;
+}
+
+.transaction-icon {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  border-radius: 50%;
+  background: #eeeeee;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  color: #222;
+}
+
+.transaction-info {
+  flex: 1;
+}
+
+.transaction-info h3 {
+  font-size: 18px;
+  font-weight: 400;
+  margin-bottom: 6px;
+}
+
+.transaction-info p {
+  color: #999;
+  font-size: 15px;
+}
+
+.transaction-amount {
+  color: #f8b82e;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.edit-button,
+.delete-button {
+  width: 50px;
+  height: 50px;
+  border: none;
+  border-radius: 15px;
+  color: white;
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.edit-button {
+  background: #ffc341;
+}
+
+.delete-button {
+  background: #ff4141;
+}
+
+
+/* =========================================
+   TOP EXPENSES
+========================================= */
+
+.top-expenses-card {
+  background: white;
+  border-radius: 10px;
+  min-height: 305px;
+  padding: 20px;
+}
+
+.bar-chart-container {
+  width: 100%;
+  height: 260px;
+}
+
+
+/* =========================================
+   MODAL OVERLAY
+========================================= */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+
+/* =========================================
+   MODAL
+========================================= */
+
+.modal {
+  background: #f7f7f7;
+  color: #111;
+  width: 610px;
+  max-width: calc(100% - 30px);
+  padding: 40px 34px 34px;
+  border-radius: 15px;
+  outline: none;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.25);
+}
+
+.modal h2 {
+  font-size: 32px;
+  margin-bottom: 20px;
+}
+
+
+/* =========================================
+   INCOME FORM
+========================================= */
+
+.modal-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.modal input,
+.modal select {
+  height: 52px;
+  border: none;
+  outline: none;
+  border-radius: 15px;
+  padding: 0 16px;
+  font-size: 16px;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.18);
+}
+
+.modal-row input {
+  flex: 1;
+}
+
+
+/* =========================================
+   EXPENSE FORM
+========================================= */
+
+.expense-modal {
+  width: 600px;
+}
+
+.expense-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.expense-form input,
+.expense-form select {
+  width: 100%;
+}
+
+.expense-form button {
+  height: 52px;
+}
+
+.modal-submit {
+  border: none;
+  border-radius: 15px;
+  background: #f8bb40;
+  color: white;
+  font-weight: 700;
+  font-size: 16px;
+  padding: 0 25px;
+  height: 52px;
+  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.2);
+}
+
+.modal-submit:hover {
+  background: #eead29;
+}
+
+.income-submit {
+  white-space: nowrap;
+}
+
+.modal-cancel {
+  border: none;
+  border-radius: 15px;
+  background: #eeeeee;
+  color: #222;
+  font-size: 16px;
+  padding: 0 25px;
+  height: 52px;
+  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.2);
+}
+
+.modal-cancel:hover {
+  background: #dddddd;
+}
+
+
+/* =========================================
+   RESPONSIVE - TABLET
+========================================= */
+
+@media (max-width: 1100px) {
+
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
+
+  .wallet-container {
+    width: 100%;
+  }
+
+  .chart-area {
+    height: 330px;
+  }
+
+  .content-section {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+
+/* =========================================
+   RESPONSIVE - TABLET
+========================================= */
+
+@media (max-width: 768px) {
+
+  .app {
+    padding: 15px;
+  }
+
+  .header {
+    text-align: center;
+  }
+
+  .header h1 {
+    font-size: 30px;
+  }
+
+  .dashboard {
+    padding: 18px;
+    gap: 20px;
+  }
+
+  .wallet-container {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .wallet-card {
+    min-height: 160px;
+  }
+
+  .wallet-content h2 {
+    font-size: 24px;
+  }
+
+  .chart-area {
+    height: 320px;
+  }
+
+  .content-section {
+    margin-top: 25px;
+  }
+
+  .section-title {
+    font-size: 25px;
+  }
+
+  .transaction-card {
+    padding: 15px;
+    gap: 10px;
+  }
+
+}
+
+
+/* =========================================
+   RESPONSIVE - MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+  .app {
+    padding: 12px;
+  }
+
+  .header h1 {
+    font-size: 27px;
+  }
+
+  .dashboard {
+    padding: 15px;
+    border-radius: 10px;
+  }
+
+  .wallet-card {
+    min-height: 160px;
+  }
+
+  .wallet-content h2 {
+    font-size: 21px;
+  }
+
+  .income-button,
+  .expense-button {
+    font-size: 15px;
+    padding: 12px 22px;
+  }
+
+  .pie-container {
+    height: 220px;
+  }
+
+  .chart-legend {
+    font-size: 13px;
+    gap: 8px;
+  }
+
+  .section-title {
+    font-size: 23px;
+  }
+
+  .transaction-card {
+    min-height: 110px;
+    padding: 12px;
+  }
+
+  .transaction-icon {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    font-size: 20px;
+  }
+
+  .transaction-info h3 {
+    font-size: 16px;
+  }
+
+  .transaction-info p {
+    font-size: 13px;
+  }
+
+  .transaction-amount {
+    font-size: 14px;
+  }
+
+  .edit-button,
+  .delete-button {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    font-size: 18px;
+  }
+
+  /* Modal */
+
+  .modal {
+    padding: 25px 20px;
+  }
+
+  .modal h2 {
+    font-size: 25px;
+  }
+
+  .modal-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .modal-row input,
+  .modal-row button {
+    width: 100%;
+  }
+
+  .expense-form {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+
+/* =========================================
+   VERY SMALL MOBILE
+========================================= */
+
+@media (max-width: 400px) {
+
+  .wallet-content h2 {
+    font-size: 19px;
+  }
+
+  .transaction-card {
+    gap: 7px;
+  }
+
+  .transaction-amount {
+    display: none;
+  }
+
+  .edit-button,
+  .delete-button {
+    width: 34px;
+    height: 34px;
+  }
+
+}
